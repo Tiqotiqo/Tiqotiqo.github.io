@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiqotiqo · Tu día, en orden</title>
+<meta name="description" content="Tareas, calendario, hábitos, Focus, notas y estudios en una sola app. Funciona sin conexión, sin cuenta, sin anuncios y sin rastreadores.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Tiqotiqo, inicio"><span class="tiqo" data-mood="idle"></span>Tiqotiqo</a>
+  <nav class="nav" id="nav">
+    <a href="#dia">Un día</a>
+    <a href="#mas">Qué más hace</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#apoyar">Quién la hace</a>
+  </nav>
+  <a class="gh" href="https://github.com/Tiqotiqo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>GitHub</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="tiqo poke" id="heroTiqo" data-mood="idle" role="button" tabindex="0" aria-label="Tiqo, la mascota. Tócala."><span class="bubble" id="heroBubble"></span></div>
+    <h1>Tu día,<br>en orden<span class="dot">.</span></h1>
+    <p class="lead">Tareas, calendario, hábitos, Focus, notas y estudios en una sola app. <b>Todo se queda en tu dispositivo</b>: sin cuenta, sin anuncios y sin rastreadores.</p>
+    <a class="cta" href="#dia">Pasa un día conmigo <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg><svg viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></span></a>
+    <div class="plats">Linux<i>·</i>Windows<i>·</i>Android<i>·</i>beta muy pronto</div>
+    <div class="stage">
+      <div class="window" id="window">
+        <div class="tiqo walker poke" id="walker" data-mood="idle" role="button" tabindex="0" aria-label="Tiqo paseando"><span class="bubble" id="walkBubble"></span></div>
+        <svg class="notes" id="notes" viewBox="0 0 1362 862" aria-hidden="true">
+          <g style="--d:0s"><path class="ar" pathLength="1" d="M898 450C872 428 860 396 853 362"/><path class="ar hd" pathLength="1" d="M841 372 853 360 864 373"/><text x="880" y="482" transform="rotate(-4 880 482)">escribe como hablas</text></g>
+          <g style="--d:.35s"><path class="ar" pathLength="1" d="M872 540C806 536 762 500 734 452"/><path class="ar hd" pathLength="1" d="M730 468 733 450 750 458"/><text x="882" y="552" transform="rotate(3 882 552)">lo que se te pasó</text></g>
+          <g style="--d:.7s"><path class="ar" pathLength="1" d="M870 688C806 692 754 664 726 626"/><path class="ar hd" pathLength="1" d="M722 642 725 624 742 632"/><text x="880" y="700" transform="rotate(-2 880 700)">y lo que toca hoy</text></g>
+        </svg>
+        <img src="shots/today-en.webp" width="1362" height="862" alt="Tiqotiqo en la pantalla Hoy: tareas del día, hábitos y tiempo de Focus">
+      </div>
+    </div>
+  </section>
+
+  <section id="dia">
+    <div class="intro wrap up">
+      <div class="kick">Un día cualquiera</div>
+      <h2>Así es un día <span class="dim">con Tiqo al lado.</span></h2>
+    </div>
+    <div class="scrolly" id="scrolly">
+      <div class="pin">
+        <aside class="side">
+          <div class="clk"><div class="tiqo poke" id="sideTiqo" data-mood="focus"><span class="bubble" id="sideBubble"></span></div>
+          <canvas id="clock" aria-hidden="true"></canvas></div>
+          <div class="track" id="track"><div class="rail"></div><div class="fill" id="fill"></div></div>
+          <div class="texts" id="texts"></div>
+        </aside>
+        <div class="screen" id="screen"><div class="frame" id="frame"><div class="spot" id="spot"><svg aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><span></span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more wrap" id="mas">
+    <div class="head up">
+      <div class="kick">Y además</div>
+      <h2>Lo que no cabe <span class="dim">en un día.</span></h2>
+    </div>
+    <div class="duo">
+      <div class="pane up"><div class="tx"><b>La bóveda de notas</b><span>Tus apuntes en un mapa. El grafo enseña cómo se conectan las ideas.</span></div><div class="pic" style="--x0:-42.5px;--y0:-29.5px;--x1:-219px;--y1:-32.5px;--k:1.0976"><img src="shots/vault-en.webp" alt="Grafo de notas de la bóveda" loading="lazy"></div></div>
+      <div class="pane up"><div class="tx"><b>Un lienzo para pensar</b><span>Esquemas, flechas y notas a mano, como en papel.</span></div><div class="pic" style="--x0:-42.5px;--y0:-29.5px;--x1:-54.5px;--y1:-68px;--k:1.12"><img src="shots/sketch-en.webp" alt="Lienzo con un esquema de la fotosíntesis" loading="lazy"></div></div>
+    </div>
+    <div class="feats up">
+      <ol class="flist" id="flist"></ol>
+      <div class="demo" id="demo" aria-live="polite"></div>
+    </div>
+    <div class="extra up">
+      <div class="kick">Y muchas más</div>
+      <ul class="xlist" id="xlist">
+        <li><button type="button" data-i="stats" data-d="Cuánto haces y a qué horas rindes más.">Estadísticas</button></li>
+        <li><button type="button" data-i="kanban" data-d="Tus tareas en columnas, de pendiente a hecha.">Kanban</button></li>
+        <li><button type="button" data-i="island" data-d="Una isla arriba de la pantalla para apuntar sin abrir la app.">Isla de escritorio</button></li>
+        <li><button type="button" data-i="ai" data-d="Opcional, con tu cuenta. Le pides cosas con tus palabras.">Asistente con IA</button></li>
+        <li><button type="button" data-i="pdf" data-d="Abres tus PDF y los marcas sin salir.">PDF</button></li>
+        <li><button type="button" data-i="lock" data-d="Ctrl L y nadie entra sin tu PIN.">Bloqueo con PIN</button></li>
+        <li><button type="button" data-i="widget" data-d="Tu día en la pantalla de inicio de Android.">Widgets</button></li>
+        <li class="more-x"><button type="button" data-i="more" data-d="Tareas que se repiten, recordatorios, copias de seguridad, CSV…">y mucho más</button></li>
+      </ul>
+      <div class="xd" id="xd" aria-live="polite"><svg class="xi" id="xi" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Pasa por encima de cualquiera.</span></div>
+    </div>
+  </section>
+
+  <section class="priv wrap" id="privacidad">
+    <div class="top up">
+      <div class="tiqo poke" id="nightTiqo" data-mood="sleep" role="button" tabindex="0" aria-label="Tiqo durmiendo"><span class="bubble" id="nightBubble"></span></div>
+      <div><div class="kick">Privacidad</div><h2>Lo tuyo se queda <span class="dim">contigo.</span></h2></div>
+    </div>
+    <ul class="nolist">
+      <li><b>Cuenta</b><span>No hace falta. <strong>Abres la app y empiezas.</strong></span></li>
+      <li><b>Anuncios</b><span>Ni ahora ni luego. Nada se mete entre tú y tu día.</span></li>
+      <li><b>Rastreadores</b><span>Nadie mira lo que haces. <strong>Ni siquiera yo.</strong></span></li>
+      <li><b>Suscripción</b><span>Es gratis. Del todo, sin versión de pago.</span></li>
+    </ul>
+    <div class="yes up">
+      <div><h4>En tu dispositivo</h4><p>Todo se guarda en local y funciona sin conexión.</p></div>
+      <div><h4>Sincroniza a tu manera</h4><p>Con una carpeta tuya o por WebDAV: Nextcloud, Koofr o tu NAS.</p></div>
+      <div><h4>Código abierto</h4><p>Bajo GPL-3.0. Puedes leer cada línea en GitHub.</p></div>
+    </div>
+  </section>
+
+  <section class="mani" id="mani" aria-label="La idea">
+    <div class="mpin"><div class="mwrap"><p class="mtxt" id="mtxt">Organizarte no debería ser un trabajo más. Abres, ves lo que toca, lo haces y cierras. Sin cuenta que crear, sin anuncios que esquivar y sin nadie mirando. Solo tu día, en orden.</p></div></div>
+  </section>
+
+  <section class="soon wrap" id="pronto">
+    <div class="tiqo poke up" id="endTiqo" data-mood="wave" role="button" tabindex="0" aria-label="Tiqo saludando"><span class="bubble" id="endBubble"></span></div>
+    <h2 class="up">Llega pronto<span class="dot">.</span></h2>
+    <p class="lead up">La beta 0.1 sale a la vez en las tres plataformas. Gratis, sin cuenta y de código abierto.</p>
+    <div class="plist up"><span>Linux</span><i>/</i><span>Windows</span><i>/</i><span>Android</span></div>
+    <div class="badge up"><span><b>Beta 0.1</b> en camino</span></div><br>
+    <a class="repo up" href="https://github.com/Tiqotiqo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>Avísame cuando salga: sigue el repo</a>
+  </section>
+
+  <section class="note" id="apoyar">
+    <article class="letter up">
+      <div class="tiqo poke peek" id="peekTiqo" data-mood="look" role="button" tabindex="0" aria-label="Tiqo asomándose"><span class="bubble left" id="peekBubble"></span></div>
+      <div class="lside">
+      <div class="kick">Quién la hace</div>
+      <h3>Hola, soy InlitX.</h3>
+      <a class="sign" href="https://github.com/InlitX" target="_blank" rel="noopener"><img src="https://github.com/InlitX.png?size=100" width="50" height="50" alt="" loading="lazy"><div><b>InlitX</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>@InlitX en GitHub</span></div></a>
+        <div class="give"><a class="kofi" id="kofi" href="https://ko-fi.com/inlitx" target="_blank" rel="noopener"><img src="kofi-button.png" width="980" height="198" alt="Apóyame en Ko-fi"></a>
+          <div class="wallets"><p>O directo a una cartera. Toca para copiar.</p><div class="wlist">
+            <button type="button" class="wallet" data-copy="bc1qm0r4pg8nknnjh3a7n2t63ckafhsz8jdd6qer29" aria-label="Copiar la dirección de Bitcoin"><img src="crypto/bitcoin.svg" width="18" height="18" alt=""><b>Bitcoin</b><code>bc1qm0…er29</code><span class="wc">Copiar</span></button>
+            <button type="button" class="wallet" data-copy="0x34b7A5552132cBca150Ae29c1E632faA49430e1a" aria-label="Copiar la dirección de Ethereum"><img src="crypto/ethereum.svg" width="18" height="18" alt=""><b>Ethereum</b><code>0x34b7…0e1a</code><span class="wc">Copiar</span></button>
+            <button type="button" class="wallet" data-copy="DC8dNEUNJhWdtBHBZAn4FTheVC3W4PtkGhbazvtk17Jo" aria-label="Copiar la dirección de Solana"><img src="crypto/solana.svg" width="18" height="18" alt=""><b>Solana</b><code>DC8dNE…17Jo</code><span class="wc">Copiar</span></button>
+            <button type="button" class="wallet" data-copy="44SECMEf3rfV228kpy3Gs48wLmLXnq231gAMG7ULYoCWBWLYLHdwYV7YFkhMk31DR5P7SRAyRPyhkYaehtgEoajASz7qubq" aria-label="Copiar la dirección de Monero"><img src="crypto/monero.svg" width="18" height="18" alt=""><b>Monero</b><code>44SECM…qubq</code><span class="wc">Copiar</span></button>
+          </div></div>
+          <p class="ps"><em>P. D.</em>¿Sin café? También ayuda mucho <a href="https://github.com/Tiqotiqo" target="_blank" rel="noopener">darle una estrella en GitHub</a>, <a href="https://github.com/Tiqotiqo" target="_blank" rel="noopener">contarme un fallo</a> o echar un ojo a <a href="https://inlitxapps.github.io/" target="_blank" rel="noopener">mis otras apps</a>.</p></div>
+      </div>
+      <div class="lbody">
+      <p>Tiqotiqo nació de una necesidad de estudiante. Entre clases, tareas, exámenes y asignaturas que preparar, me costaba muchísimo llevarlo todo. Y, la verdad, me cuesta mucho ponerme a trabajar sin más. Necesito tenerlo todo listo y a la vista para arrancar.</p>
+      <p>Probé muchas apps. Casi todas eran de pago o lo mejor estaba detrás de una suscripción, y como estudiante no me lo podía permitir. Así que dejé de buscar y me puse a hacer la mía, en mis ratos libres.</p>
+      <p>Si has llegado hasta aquí, seguramente te pasa algo parecido. <strong>Ojalá Tiqo te ayude a tener el día un poco más en orden.</strong> Esa es toda la idea.</p>
+      <p>Detrás no hay ninguna empresa, solo yo. Por eso no tendrá anuncios ni planes de pago. Si algún día te ahorra un buen rato y te apetece devolver el favor, un café me ayuda a seguir.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="brand" href="#top"><span class="tiqo" data-mood="idle"></span>Tiqotiqo</a><p>Tu día, en orden. Gratis, sin cuenta y de código abierto.</p></div>
+    <div><h6>La app</h6><nav><a href="#dia">Un día</a><a href="#mas">Qué más hace</a><a href="#privacidad">Privacidad</a><a href="#pronto">Cuándo sale</a></nav></div>
+    <div><h6>El proyecto</h6><nav><a href="https://github.com/Tiqotiqo" target="_blank" rel="noopener">Código en GitHub</a><a href="https://github.com/Tiqotiqo" target="_blank" rel="noopener">Avisar de un fallo</a><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">Licencia GPL-3.0</a></nav></div>
+    <div><h6>Apoyar</h6><nav><a href="https://ko-fi.com/inlitx" target="_blank" rel="noopener">Ko-fi</a><a href="https://github.com/InlitX" target="_blank" rel="noopener">@InlitX</a></nav></div>
+  </div>
+  <div class="mark" id="mark" aria-hidden="true"><div class="tiqo poke footwalk" id="footTiqo" data-mood="sleep"><span class="bubble" id="footBubble"></span></div><canvas id="markc"></canvas></div>
+  <div class="fbot"><div class="wrap"><span>© 2026 InlitX · GPL-3.0</span><span>Hecha con calma, una tarea cada vez.</span></div></div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
