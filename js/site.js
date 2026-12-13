@@ -369,7 +369,7 @@ const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const
 document.querySelectorAll('.nolist li').forEach(li=>io3.observe(li));
 const nightEl=$('#nightTiqo');
 const nightB=new Buddy(nightEl,$('#nightBubble'),{react:'look',rest:'sleep',lines:tr(['Huh? Relax, nobody gets in here.','Zzz… your stuff, at your place… zzz','Five more minutes…'],['¿Eh? Tranquilo, aquí no entra nadie.','Zzz… tus cosas, en tu casa… zzz','Cinco minutitos más…'])});
-const endEl=$('#endTiqo'),endB=new Buddy(endEl,$('#endBubble'),{react:'love',rest:'wave',lines:tr(['Love you too!','I\'ll let you know when it\'s out!','See you soon!'],['¡Yo también te quiero!','¡Avísame cuando salga!','¡Hasta pronto!'])});
+const endEl=$('#endTiqo'),endB=new Buddy(endEl,$('#endBubble'),{react:'love',rest:'wave',lines:tr(['Love you too!','Go on, give it a try!','See you soon!'],['¡Yo también te quiero!','¡Venga, pruébala!','¡Hasta pronto!'])});
 new IntersectionObserver(e=>{if(e[0].isIntersecting)endB.say(tr('See you soon!','¡Nos vemos pronto!'),0,true)},{threshold:.6}).observe(endEl);
 const peekEl=$('#peekTiqo'),peek=peekEl._t,peekB=new Buddy(peekEl,$('#peekBubble'),{react:'happy',rest:'look',lines:tr(['He\'s a good guy, really.','I help him code. Well, I watch.','Coffee? I don\'t drink it, but InlitX does.'],['Es buena gente, de verdad.','Yo le ayudo a programar. Bueno, miro.','¿Un café? Yo no bebo, pero InlitX sí.'])});
 document.querySelectorAll('.wallet').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.copy,l=b.querySelector('.wc');
@@ -380,7 +380,7 @@ const kofi=$('#kofi');
 kofi.addEventListener('pointerenter',()=>{peek.set('love');peekB.rest='love';peekB.say(tr('Coffee! Coffee!','¡Un café! ¡Un café!'),2000,true)});
 kofi.addEventListener('pointerleave',()=>{peekB.rest='look';if(peekB.state==='calm')peek.set('look')});
 const mark=$('#mark'),footEl=$('#footTiqo'),foot=footEl._t;
-const footB=new Buddy(footEl,$('#footBubble'),{react:'happy',rest:'sleep',lines:tr(['The end! Thanks for reading this far.','It\'s really calm down here.','Leaving already? Come back when it\'s out.'],['¡Fin! Gracias por leer hasta aquí.','Aquí abajo se está muy tranquilo.','¿Ya te vas? Vuelve cuando salga.'])});
+const footB=new Buddy(footEl,$('#footBubble'),{react:'happy',rest:'sleep',lines:tr(['The end! Thanks for reading this far.','It\'s really calm down here.','Leaving already? Grab the app first.'],['¡Fin! Gracias por leer hasta aquí.','Aquí abajo se está muy tranquilo.','¿Ya te vas? Llévate la app antes.'])});
 let fx=20,fT;
 function footGo(x){if(footB.state!=='calm'||abs(x-fx)<1.5)return;footEl.classList.toggle('flip',x<fx);fx=x;footEl.style.left=x+'%';
   foot.set('walk');footB.rest='idle';clearTimeout(fT);fT=setTimeout(()=>{if(footB.state==='calm'){foot.set('idle');fT=setTimeout(()=>{foot.set('sleep');footB.rest='sleep'},6000)}},1250)}
