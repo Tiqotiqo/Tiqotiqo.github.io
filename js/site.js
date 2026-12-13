@@ -94,40 +94,45 @@ class Buddy{
       if(was==='puff')this.say(pick(CALM_PUFF),2600,true);else if(was==='dizzy')this.say(pick(CALM_DIZZY),2200,true)},this.state==='puff'?2600:this.state==='dizzy'?1900:1500)}
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const DIZZY=['Uy… que me mareo.','Todo da vueltas…','Más despacio, porfa.'];
-const PUFF=['¡Vale ya! Me inflo.','¡Oye! Que no soy un botón.','¡Me rindo, me rindo!'];
-const CALM_DIZZY=['Uf. Ya paró de girar.','Vale, ya veo bien.'];
-const CALM_PUFF=['Respira, Tiqo… Ya está.','Perdona. ¿Seguimos?'];
+const DIZZY=tr(['Whoa… I\'m getting dizzy.','Everything\'s spinning…','Slower, please.'],['Uy… que me mareo.','Todo da vueltas…','Más despacio, porfa.']);
+const PUFF=tr(['That\'s it! I\'m puffing up.','Hey! I\'m not a button.','I give up, I give up!'],['¡Vale ya! Me inflo.','¡Oye! Que no soy un botón.','¡Me rindo, me rindo!']);
+const CALM_DIZZY=tr(['Phew. It stopped spinning.','Okay, I can see straight now.'],['Uf. Ya paró de girar.','Vale, ya veo bien.']);
+const CALM_PUFF=tr(['Breathe, Tiqo… There.','Sorry. Shall we go on?'],['Respira, Tiqo… Ya está.','Perdona. ¿Seguimos?']);
 const clamp=(v,a,b)=>min(b,max(a,v));
 const ss=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const heroEl=$('#heroTiqo'),hero=heroEl._t;
-const heroB=new Buddy(heroEl,$('#heroBubble'),{lines:[
+const heroB=new Buddy(heroEl,$('#heroBubble'),{lines:tr([
+  'I\'m Tiqo, from Tiqotiqo.',
+  'I live inside the app. You\'ll see me around.',
+  'When you check off a task, I jump like this.',
+  'If you leave me alone for a while, I fall asleep.',
+  'Scroll down and I\'ll show you what a day looks like.'],[
   'Soy Tiqo, el de Tiqotiqo.',
   'Vivo dentro de la app. Me verás por ahí.',
   'Cuando tachas una tarea, salto así.',
   'Si me dejas quieto un rato, me duermo.',
-  'Baja, que te enseño cómo es un día.']});
+  'Baja, que te enseño cómo es un día.'])});
 let lastMove=performance.now();
 heroEl.addEventListener('pointerenter',()=>{if(heroB.state==='calm'&&(hero.mood==='idle'||hero.mood==='sleep')){hero.set('wave');clearTimeout(heroEl._w);heroEl._w=setTimeout(()=>{if(heroB.state==='calm')hero.set('idle')},1500)}});
-addEventListener('pointermove',()=>{lastMove=performance.now();if(hero.mood==='sleep'){hero.set('look');heroB.say('¡Ah! Me había dormido.',2200,true);setTimeout(()=>{if(hero.mood==='look')hero.set('idle')},1600)}},{passive:true});
+addEventListener('pointermove',()=>{lastMove=performance.now();if(hero.mood==='sleep'){hero.set('look');heroB.say(tr('Oh! I dozed off.','¡Ah! Me había dormido.'),2200,true);setTimeout(()=>{if(hero.mood==='look')hero.set('idle')},1600)}},{passive:true});
 setInterval(()=>{if(performance.now()-lastMove>15000&&hero.mood==='idle'&&scrollY<300)hero.set('sleep')},2000);
-setTimeout(()=>{hero.set('wave');heroB.say('¡Hola! Soy Tiqo.',3000,true);setTimeout(()=>{if(hero.mood==='wave')hero.set('idle')},1800)},800);
+setTimeout(()=>{hero.set('wave');heroB.say(tr('Hi! I\'m Tiqo.','¡Hola! Soy Tiqo.'),3000,true);setTimeout(()=>{if(hero.mood==='wave')hero.set('idle')},1800)},800);
 const win=$('#window'),walkerEl=$('#walker'),walker=walkerEl._t;
-const walkB=new Buddy(walkerEl,$('#walkBubble'),{lines:['¡Hop!','Desde aquí arriba se ve todo.','Esta es la pantalla Hoy.','¡Cuidado, que me caigo!']});
+const walkB=new Buddy(walkerEl,$('#walkBubble'),{lines:tr(['Hop!','You can see everything from up here.','This is the Today screen.','Careful, I\'m going to fall!'],['¡Hop!','Desde aquí arriba se ve todo.','Esta es la pantalla Hoy.','¡Cuidado, que me caigo!'])});
 let wx=-1,stopT,greeted=false;
 function walk(){const vh=innerHeight,r=win.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const W=win.offsetWidth-walkerEl.offsetWidth-16;
   const p=min(1,max(0,(vh-r.top)/(vh*1.4))),x=8+p*W;
   if(abs(x-wx)>.5){walkerEl.style.left=x+'px';if(wx>=0)walkerEl.classList.toggle('flip',x<wx);wx=x;
     if(walkB.state==='calm'){walker.set('walk');clearTimeout(stopT);stopT=setTimeout(()=>{if(walker.mood==='walk')walker.set('idle')},180)}}
-  if(!greeted&&r.top<vh*.7){greeted=true;walkB.say('¡Mira, esta es la app!',2600,true)}
+  if(!greeted&&r.top<vh*.7){greeted=true;walkB.say(tr('Look, this is the app!','¡Mira, esta es la app!'),2600,true)}
   if(r.top<vh*.3)$('#notes').classList.add('on');
   const tilt=min(1,max(0,(r.top-vh*.15)/(vh*.7)));win.style.transform=RM?'':`rotateX(${tilt*12}deg) scale(${1-tilt*.04})`}
 const DAY=[
-  {h:9,mood:'focus',say:'Shhh. Modo concentración.',title:'Te pones a ello.',text:'Un Pomodoro con reloj de puntos. Lo enlazas a una tarea o a un hábito y cuenta solo.',img:'focus-en',alt:'Pantalla Focus con el reloj de puntos',spot:[.304,.253,.432,.234],tag:'El reloj de puntos'},
-  {h:12,mood:'think',say:'Esto lo enlazo con Biology… listo.',title:'Apuntas y todo se enlaza.',text:'Notas en Markdown con portada, tablas, fórmulas y diagramas. Escribes a un lado y lo ves al otro.',img:'note-en',alt:'Nota de la bóveda en vista dividida, con editor y vista previa',spot:[.5426,.4176,.4302,.4907],tag:'Fórmulas y tablas, ya renderizadas',l:1},
-  {h:16,mood:'look',say:'Examen de Biology en 3 días. ¡Vamos!',title:'Estudias sabiendo qué toca.',text:'Cada asignatura con su portada, temas, horario y exámenes. Ves qué dominas y qué repasar hoy.',img:'study-en',alt:'Pantalla Estudios con seis asignaturas',spot:[.289,.247,.232,.345],tag:'Examen en 3 días'},
-  {h:19,mood:'dance',say:'Semana llena, pero bajo control.',title:'Miras la semana entera.',text:'Tus tareas en mes, semana, día o agenda. Y los calendarios que ya usas, al lado.',img:'calendar-en',alt:'Calendario en vista de mes',spot:[.581,.298,.137,.158],tag:'Hoy'},
-  {h:22,mood:'happy',say:'¡Journal lleva 25 días seguidos!',title:'Y cierras el día.',text:'Mañana, tarde o noche. Marcas tus hábitos, la racha crece y el mapa de constancia se va llenando.',img:'habits-en',alt:'Pantalla Hábitos con rachas',spot:[.1116,.6427,.580,.0731],tag:'25 días seguidos',r:1},
+  {h:9,mood:'focus',say:tr('Shhh. Focus mode.','Shhh. Modo concentración.'),title:tr('You get to it.','Te pones a ello.'),text:tr('A Pomodoro with a dot clock. Link it to a task or a habit and it counts on its own.','Un Pomodoro con reloj de puntos. Lo enlazas a una tarea o a un hábito y cuenta solo.'),img:'focus-en',alt:tr('Focus screen with the dot clock','Pantalla Focus con el reloj de puntos'),spot:[.304,.253,.432,.234],tag:tr('The dot clock','El reloj de puntos')},
+  {h:12,mood:'think',say:tr('I\'ll link this to Biology… done.','Esto lo enlazo con Biology… listo.'),title:tr('You take notes and everything links up.','Apuntas y todo se enlaza.'),text:tr('Markdown notes with a cover, tables, formulas and diagrams. Write on one side and see it on the other.','Notas en Markdown con portada, tablas, fórmulas y diagramas. Escribes a un lado y lo ves al otro.'),img:'note-en',alt:tr('Vault note in split view, with editor and preview','Nota de la bóveda en vista dividida, con editor y vista previa'),spot:[.5426,.4176,.4302,.4907],tag:tr('Formulas and tables, already rendered','Fórmulas y tablas, ya renderizadas'),l:1},
+  {h:16,mood:'look',say:tr('Biology exam in 3 days. Let\'s go!','Examen de Biology en 3 días. ¡Vamos!'),title:tr('You study knowing what\'s next.','Estudias sabiendo qué toca.'),text:tr('Each subject with its cover, topics, schedule and exams. See what you\'ve mastered and what to review today.','Cada asignatura con su portada, temas, horario y exámenes. Ves qué dominas y qué repasar hoy.'),img:'study-en',alt:tr('Studies screen with six subjects','Pantalla Estudios con seis asignaturas'),spot:[.289,.247,.232,.345],tag:tr('Exam in 3 days','Examen en 3 días')},
+  {h:19,mood:'dance',say:tr('Busy week, but under control.','Semana llena, pero bajo control.'),title:tr('You look at the whole week.','Miras la semana entera.'),text:tr('Your tasks by month, week, day or agenda. And the calendars you already use, right next to them.','Tus tareas en mes, semana, día o agenda. Y los calendarios que ya usas, al lado.'),img:'calendar-en',alt:tr('Calendar in month view','Calendario en vista de mes'),spot:[.581,.298,.137,.158],tag:tr('Today','Hoy')},
+  {h:22,mood:'happy',say:tr('Journal is on a 25-day streak!','¡Journal lleva 25 días seguidos!'),title:tr('And you wrap up the day.','Y cierras el día.'),text:tr('Morning, afternoon or night. Check off your habits, the streak grows and the consistency map fills up.','Mañana, tarde o noche. Marcas tus hábitos, la racha crece y el mapa de constancia se va llenando.'),img:'habits-en',alt:tr('Habits screen with streaks','Pantalla Hábitos con rachas'),spot:[.1116,.6427,.580,.0731],tag:tr('25 days in a row','25 días seguidos'),r:1},
 ];
 const N=DAY.length,hh=h=>String(h).padStart(2,'0')+':00';
 const scrolly=$('#scrolly'),frame=$('#frame'),spot=$('#spot'),spotRect=spot.querySelector('rect'),texts=$('#texts'),track=$('#track'),fill=$('#fill');
@@ -141,7 +146,7 @@ DAY.forEach((d,i)=>{
   b.onclick=()=>{const r=scrolly.getBoundingClientRect(),span=scrolly.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+span*i/(N-1)+2,behavior:RM?'auto':'smooth'})};
   track.append(b);knots.push(b);
 });
-const sideEl=$('#sideTiqo'),side=sideEl._t,sideB=new Buddy(sideEl,$('#sideBubble'),{rest:'focus',lines:['¡Eh! Estoy trabajando.','Sigue bajando, que queda día.','Me gusta esta hora.']});
+const sideEl=$('#sideTiqo'),side=sideEl._t,sideB=new Buddy(sideEl,$('#sideBubble'),{rest:'focus',lines:tr(['Hey! I\'m working.','Keep scrolling, there\'s more day left.','I like this time of day.'],['¡Eh! Estoy trabajando.','Sigue bajando, que queda día.','Me gusta esta hora.'])});
 const F7={'0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],
  '2':['01110','10001','00001','00010','00100','01000','11111'],'3':['11111','00010','00100','00010','00001','10001','01110'],
  '4':['00010','00110','01010','10010','11111','00010','00010'],'5':['11111','10000','11110','00001','00001','10001','01110'],
@@ -183,7 +188,7 @@ function day(){const r=scrolly.getBoundingClientRect(),vh=innerHeight;if(!scroll
   spotRect.setAttribute('rx',$('#screen').offsetWidth*.01);
   spot.classList.toggle('on',abs(p-Math.round(p))<.002&&spotAt===Math.round(p))}
 const mani=$('#mani'),mtxt=$('#mtxt');
-{const t=mtxt.textContent.trim(),last=t.lastIndexOf('Solo');
+{const t=mtxt.textContent.trim(),last=t.lastIndexOf(tr('Just','Solo'));
   mtxt.innerHTML=t.slice(0,-1).split(' ').map((w,i,a)=>`<span${a.slice(0,i).join(' ').length+(i?1:0)>=last?' class="end"':''}>${w}</span>`).join(' ')+'<span class="dot">.</span>'}
 const mw=[...mtxt.querySelectorAll('span:not(.dot)')];
 function manifest(){const r=mani.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
@@ -220,7 +225,7 @@ const RED='#ff5a4e',AMB='#ffcf33',BLU='#3d8bff',GRN='#30d158',VIO='#a48bff',TEA=
 const CURSOR='<svg viewBox="0 0 24 24"><path d="M4 2.5 19 12l-6.6 1.4L9 20z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const quad=(c,icon,t,s,n,tasks)=>`<div class="q"><div class="qh" style="--c:${c}">${I(icon)}<div><b>${t}</b><span>${s}</span></div><em>${n}</em></div>${tasks}</div>`;
 const FEATS=[
- {name:'Matriz',desc:'Lo urgente y lo importante, cada cosa en su cuadro.',key:'Ctrl 5',
+ {name:tr('Matrix','Matriz'),desc:tr('Urgent and important, each thing in its box.','Lo urgente y lo importante, cada cosa en su cuadro.'),key:'Ctrl 5',
   html:`<div class="win app mxw"><header><div><h5>Matrix</h5><div class="mut">Urgent: due within 1 day · Important: medium or high priority</div></div></header><div class="mx">
    ${quad(RED,'alarm','Do it now','Urgent and important','<span class="n0">2</span>',
      task('Email professor about the deadline',RED,`<span class="tm" style="--tc:${RED}">Wed, Dec 9</span> Coursework ${tg('email',TEA)}`,'hid')+
@@ -238,7 +243,7 @@ const FEATS=[
     order.forEach((k,i)=>T(250+i*160,()=>ts[k].classList.remove('hid')));
     T(2300,()=>el.querySelector('.fin').classList.add('done'));
     T(2900,()=>{const f=el.querySelector('.fin');f.style.maxHeight=f.offsetHeight+'px';requestAnimationFrame(()=>{f.style.cssText+='max-height:0;padding-top:0;padding-bottom:0;opacity:0';el.querySelector('.n0').textContent='1'})})}},
- {name:'Escribe como hablas',desc:'Escribes la tarea tal cual y Tiqo entiende la fecha, la hora, la etiqueta y la prioridad.',key:'N',
+ {name:tr('Write like you talk','Escribe como hablas'),desc:tr('Type the task as it comes and Tiqo picks up the date, time, tag and priority.','Escribes la tarea tal cual y Tiqo entiende la fecha, la hora, la etiqueta y la prioridad.'),key:'N',
   html:`<div class="win app nl"><header><div><h5>Today</h5><div class="mut">Friday, December 11</div></div></header>
    <div class="qa"><svg class="i" viewBox="0 0 24 24">${ic.plus}</svg><div class="in"><span class="tx"></span><span class="caret"></span><span class="ph">New task: "Call Sam tomorrow 5pm #work !high"</span></div><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
    <div class="chips"></div>
@@ -259,14 +264,14 @@ const FEATS=[
     const end=450+S.length*62;
     T(end+700,()=>qa.classList.add('send'));
     T(end+900,()=>{qa.classList.remove('send');tx.innerHTML='';chips.innerHTML='';chips.dataset.k='';ph.style.display='';nw.classList.remove('hid');nw.classList.add('back');cnt.textContent='3'})}},
- {name:'Cuentas atrás',desc:'Los días que faltan para lo que te importa.',
+ {name:tr('Countdowns','Cuentas atrás'),desc:tr('The days left until what matters to you.','Los días que faltan para lo que te importa.'),
   html:`<div class="win app"><header><div><h5>Countdowns</h5><div class="mut">3 dates</div></div></header><div class="cds">
    ${[['DEC','29',18,'Final exams',AMB,'flag',.55],['JAN','27',47,'Spring break',BLU,'bag',.3],['MAY','20',160,'Graduation',VIO,'cap',.12]].map(([m,d,n,t,c,icn,p])=>
    `<div class="cdc" style="--c:${c}"><div class="dt"><small>${m}</small><b>${d}</b></div>${I(icn)}<div class="big"><b data-n="${n}">0</b><span>days</span></div><h6>${t}</h6><div class="pb"><i data-p="${p}"></i></div></div>`).join('')}</div></div>`,
   run(el,T){el.querySelectorAll('.cdc').forEach((c,i)=>T(150+i*150,()=>{c.classList.add('in');const b=c.querySelector('b[data-n]'),n=+b.dataset.n,t0=performance.now();
       c.querySelector('.pb i').style.width=c.querySelector('.pb i').dataset.p*100+'%';
       const step=()=>{const q=min(1,(performance.now()-t0)/1300),e=1-Math.pow(1-q,3);b.textContent=Math.round(n*e);if(q<1&&b.isConnected)requestAnimationFrame(step)};step()}))}},
- {name:'Tablero',desc:'Un lienzo infinito con tarjetas que mueves y unes con flechas.',
+ {name:tr('Board','Tablero'),desc:tr('An infinite canvas with cards you move around and connect with arrows.','Un lienzo infinito con tarjetas que mueves y unes con flechas.'),
   html:`<div class="win app bdw"><header><div><h5>Calculus exam plan</h5><div class="mut">5 cards</div></div></header><div class="bd">
    <svg class="ln"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#a1a1a8" stroke-width="1.6"/></marker></defs><path id="l1" marker-end="url(#ah)"/><path id="l2" marker-end="url(#ah)"/></svg>
    <div class="grp"><small>Topics</small></div>
@@ -286,7 +291,7 @@ const FEATS=[
     T(1600,()=>{cur.classList.add('press');q.classList.add('grab')});
     T(1900,()=>{q.style.left='24%';q.style.top='206px';cur.style.left='39%';cur.style.top='222px'});
     T(3200,()=>{cur.classList.remove('press');q.classList.remove('grab')})}},
- {name:'Tus calendarios',desc:'Trae los calendarios que ya usas y míralos junto a tus tareas.',key:'Ctrl 4',
+ {name:tr('Your calendars','Tus calendarios'),desc:tr('Bring in the calendars you already use and see them next to your tasks.','Trae los calendarios que ya usas y míralos junto a tus tareas.'),key:'Ctrl 4',
   html:(()=>{const D=['M 7','T 8','W 9','T 10','F 11','S 12','S 13'],H0=8,PX=38;
    const E=[[0,10,'Office hours',VIO],[0,12,'Laundry',GRN],[1,11,'Physics lecture',VIO,1],[2,10,'CS assignment',VIO],[2,13,'Grocery shopping',GRN],[3,9,'Tutoring session',AMB],[3,12,'Swim',RED],
      [4,10,'Read chapter 4',VIO],[4,12.5,'Study group',VIO,1],[5,9,'Office hours',VIO,1],[5,12,'Yoga class',RED],[6,8,'Biology quiz',VIO,1],[6,10,'Cafe shift',AMB],[6,13,'Movie night',GRN],[0,8.5,'Lab session',BLU,2],[2,8,'Lecture: Calculus',BLU,2],[3,10.5,'Seminar',BLU,2],[4,8,'Office hours',BLU,2]];
@@ -297,7 +302,7 @@ const FEATS=[
    ${D.map((_,i)=>`<div class="tc">${i==4?'<div class="now" style="top:'+(2.6*PX)+'px"></div>':''}${E.filter(e=>e[0]==i).map(e=>`<div class="ev ${e[4]==2?'new':''}" style="--c:${e[3]};top:${(e[1]-H0)*PX+1}px;height:${PX-3}px">${e[2]}<span>${hh(e[1])}</span></div>`).join('')}</div>`).join('')}</div></div>`})(),
   run(el,T){T(500,()=>el.querySelector('.pill.new').classList.add('in'));el.querySelectorAll('.ev.new').forEach((e,i)=>T(900+i*180,()=>e.classList.add('in')));
     T(300,()=>el.querySelector('.now').style.top=(2.75*38)+'px')}},
- {name:'Todo con teclado',desc:'Saltas de una pantalla a otra sin tocar el ratón. Y con Ctrl K, lo que sea.',key:'Ctrl K',dur:9000,
+ {name:tr('Keyboard first','Todo con teclado'),desc:tr('Jump from screen to screen without touching the mouse. And with Ctrl K, anything.','Saltas de una pantalla a otra sin tocar el ratón. Y con Ctrl K, lo que sea.'),key:'Ctrl K',dur:9000,
   html:`<div class="kbd app"><div class="scr">${[['today','Today'],['calendar','Calendar'],['habits','Habits'],['focus','Focus'],['note','Photosynthesis']].map(([n,t])=>`<img src="shots/${n}-en.webp" alt="" data-n="${n}">`).join('')}
    <div class="dim"></div>
    <div class="pal"><div class="inp">${I('search')}<span class="tx"></span><span class="caret"></span><span class="ph">Search, create a task or jump anywhere…</span></div>
@@ -317,7 +322,7 @@ const FEATS=[
     const R=[['book','<mark>Photo</mark>synthesis','Note · #biology'],['image','<mark>Photo</mark>synthesis','Sketch'],['plus','Create task "<mark>photo</mark>"','<span class="kb">↵</span>']];
     ['p','ph','pho','phot','photo'].forEach((s,i)=>T(5200+i*110,()=>{ph.style.display='none';tx.textContent=s;if(i==4)lst.innerHTML=R.map(([i,t,h],j)=>`<div class="r in ${j==0?'sel':''}" style="animation-delay:${j*60}ms">${I(i)}<span>${t}</span><span class="h">${h}</span></div>`).join('')}));
     T(6700,()=>press('↵','Open note',()=>{pal.classList.remove('in');dim.classList.remove('in');setTimeout(()=>show('note'),RM?0:150)}))}},
- {name:'Deshacer',desc:'¿Borraste algo sin querer? Lo deshaces y vuelve tal cual.',key:'Ctrl Z',
+ {name:tr('Undo','Deshacer'),desc:tr('Deleted something by accident? Undo it and it comes back as it was.','¿Borraste algo sin querer? Lo deshaces y vuelve tal cual.'),key:'Ctrl Z',
   html:`<div class="ud app"><div class="win"><div class="sec"><span>For today</span><span>4</span></div>
    ${task('Read chapter 4: Thermodynamics',GRY,`<span class="tm" style="--tc:${RED}">10:00</span> Coursework ${tg('reading',GRN)}`)}
    ${task('Study group: History essay',AMB,`<span class="tm" style="--tc:${RED}">12:30</span> Coursework ${tg('group',VIO)}`)}
@@ -363,19 +368,19 @@ const XI={
 const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const li=e.target;setTimeout(()=>li.classList.add('in'),[...li.parentNode.children].indexOf(li)*140);io3.unobserve(li)}}),{threshold:.9,rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.nolist li').forEach(li=>io3.observe(li));
 const nightEl=$('#nightTiqo');
-const nightB=new Buddy(nightEl,$('#nightBubble'),{react:'look',rest:'sleep',lines:['¿Eh? Tranquilo, aquí no entra nadie.','Zzz… tus cosas, en tu casa… zzz','Cinco minutitos más…']});
-const endEl=$('#endTiqo'),endB=new Buddy(endEl,$('#endBubble'),{react:'love',rest:'wave',lines:['¡Yo también te quiero!','¡Avísame cuando salga!','¡Hasta pronto!']});
-new IntersectionObserver(e=>{if(e[0].isIntersecting)endB.say('¡Nos vemos pronto!',0,true)},{threshold:.6}).observe(endEl);
-const peekEl=$('#peekTiqo'),peek=peekEl._t,peekB=new Buddy(peekEl,$('#peekBubble'),{react:'happy',rest:'look',lines:['Es buena gente, de verdad.','Yo le ayudo a programar. Bueno, miro.','¿Un café? Yo no bebo, pero InlitX sí.']});
+const nightB=new Buddy(nightEl,$('#nightBubble'),{react:'look',rest:'sleep',lines:tr(['Huh? Relax, nobody gets in here.','Zzz… your stuff, at your place… zzz','Five more minutes…'],['¿Eh? Tranquilo, aquí no entra nadie.','Zzz… tus cosas, en tu casa… zzz','Cinco minutitos más…'])});
+const endEl=$('#endTiqo'),endB=new Buddy(endEl,$('#endBubble'),{react:'love',rest:'wave',lines:tr(['Love you too!','I\'ll let you know when it\'s out!','See you soon!'],['¡Yo también te quiero!','¡Avísame cuando salga!','¡Hasta pronto!'])});
+new IntersectionObserver(e=>{if(e[0].isIntersecting)endB.say(tr('See you soon!','¡Nos vemos pronto!'),0,true)},{threshold:.6}).observe(endEl);
+const peekEl=$('#peekTiqo'),peek=peekEl._t,peekB=new Buddy(peekEl,$('#peekBubble'),{react:'happy',rest:'look',lines:tr(['He\'s a good guy, really.','I help him code. Well, I watch.','Coffee? I don\'t drink it, but InlitX does.'],['Es buena gente, de verdad.','Yo le ayudo a programar. Bueno, miro.','¿Un café? Yo no bebo, pero InlitX sí.'])});
 document.querySelectorAll('.wallet').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.copy,l=b.querySelector('.wc');
   try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}
-  b.classList.add('ok');l.textContent='Copiada';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');l.textContent='Copiar'},1800);
-  peek.set('happy');peekB.say('¡Gracias! De verdad.',2200,true);setTimeout(()=>{if(peekB.state==='calm')peek.set(peekB.rest)},1400)}));
+  b.classList.add('ok');l.textContent=tr('Copied','Copiada');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');l.textContent=tr('Copy','Copiar')},1800);
+  peek.set('happy');peekB.say(tr('Thank you! Really.','¡Gracias! De verdad.'),2200,true);setTimeout(()=>{if(peekB.state==='calm')peek.set(peekB.rest)},1400)}));
 const kofi=$('#kofi');
-kofi.addEventListener('pointerenter',()=>{peek.set('love');peekB.rest='love';peekB.say('¡Un café! ¡Un café!',2000,true)});
+kofi.addEventListener('pointerenter',()=>{peek.set('love');peekB.rest='love';peekB.say(tr('Coffee! Coffee!','¡Un café! ¡Un café!'),2000,true)});
 kofi.addEventListener('pointerleave',()=>{peekB.rest='look';if(peekB.state==='calm')peek.set('look')});
 const mark=$('#mark'),footEl=$('#footTiqo'),foot=footEl._t;
-const footB=new Buddy(footEl,$('#footBubble'),{react:'happy',rest:'sleep',lines:['¡Fin! Gracias por leer hasta aquí.','Aquí abajo se está muy tranquilo.','¿Ya te vas? Vuelve cuando salga.']});
+const footB=new Buddy(footEl,$('#footBubble'),{react:'happy',rest:'sleep',lines:tr(['The end! Thanks for reading this far.','It\'s really calm down here.','Leaving already? Come back when it\'s out.'],['¡Fin! Gracias por leer hasta aquí.','Aquí abajo se está muy tranquilo.','¿Ya te vas? Vuelve cuando salga.'])});
 let fx=20,fT;
 function footGo(x){if(footB.state!=='calm'||abs(x-fx)<1.5)return;footEl.classList.toggle('flip',x<fx);fx=x;footEl.style.left=x+'%';
   foot.set('walk');footB.rest='idle';clearTimeout(fT);fT=setTimeout(()=>{if(footB.state==='calm'){foot.set('idle');fT=setTimeout(()=>{foot.set('sleep');footB.rest='sleep'},6000)}},1250)}
