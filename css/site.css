@@ -151,7 +151,7 @@ h1{font-weight:900;font-size:clamp(54px,min(8.6vw,14vh),124px);line-height:.95;l
   .spot.l span{right:0;top:auto;bottom:calc(100% + 1.1cqw);margin:0}
 }
 .more{padding:0;margin-top:calc(-1*clamp(20px,6vh,80px))}
-@media (max-width:980px){.scrolly{margin-top:0}.more{margin-top:0;padding-top:40px}}
+@media (max-width:980px){.intro{padding-bottom:clamp(48px,9vh,80px)}.scrolly{margin-top:0}.more{margin-top:0;padding-top:40px}}
 .more .head{max-width:1000px}
 .more .head .lead{margin-top:18px}
 .duo{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -417,8 +417,8 @@ h1{font-weight:900;font-size:clamp(54px,min(8.6vw,14vh),124px);line-height:.95;l
 .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--done);animation:pulse 2.2s ease-in-out infinite}
 .badge b{color:var(--ink);font-weight:900}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55)}70%,100%{box-shadow:0 0 0 7px rgba(48,209,88,0)}}
-.repo{margin-top:26px;display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-weight:900;font-size:15.5px;transition:background .5s var(--ease),border-color .5s var(--ease),transform .4s var(--spring)}
-.repo:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.repo{margin-top:26px;display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#111;font-weight:900;font-size:15.5px;transition:background .5s var(--ease),border-color .5s var(--ease),transform .4s var(--spring)}
+.repo:hover{background:#fff;border-color:#fff;transform:translateY(-2px)}
 .repo svg{width:17px;height:17px;fill:currentColor}
 .note{padding:clamp(150px,20vh,220px) 0 0}
 .letter{position:relative;width:min(1080px,calc(100% - 40px));margin:0 auto;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.3fr);gap:clamp(30px,5vw,72px);border-radius:30px;background:linear-gradient(180deg,#161618,#121214);border:1px solid var(--line)}
